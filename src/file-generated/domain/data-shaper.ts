@@ -1,0 +1,28 @@
+export class DataShaper {
+
+  shape(rawData: any[], view?: string): any[] {
+
+    switch (view) {
+
+      case 'customer':
+        return rawData.map(item => ({
+          id: item.id,
+          label: item.name,
+          value: item.value,
+          student: "Vitoria Resende"
+        }));
+
+      case 'warehouse':
+        return rawData.map(item => ({
+          id: item.id,
+          name: item.name,
+          internalCode: item.internalCode,
+          location: item.warehouseLocation,
+          student: "Vitoria Resende"
+        }));
+
+      default:
+        return rawData;
+    }
+  }
+}

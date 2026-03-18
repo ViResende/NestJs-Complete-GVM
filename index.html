@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product View Selector</title>
+</head>
+<body>
+
+<h1>Product View Selector</h1>
+
+<button onclick="loadView('customer')">Load Customer View</button>
+<button onclick="loadView('warehouse')">Load Warehouse View</button>
+
+<pre id="output">Click a button to load data</pre>
+
+<script>
+function loadView(viewType) {
+  const url = `http://localhost:3000/file-generated?view=${viewType}&student=Vitoria`;
+
+  fetch(url)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('output').textContent =
+        JSON.stringify(data, null, 2);
+    })
+    .catch(err => {
+      document.getElementById('output').textContent =
+        "Error: " + err.message;
+    });
+}
+</script>
+
+</body>
+</html>
